@@ -8,7 +8,7 @@ RUN mvn -B -q -DskipTests package
 
 # ---- Run stage ----
 FROM eclipse-temurin:17-jre
-RUN useradd -m -u 1000 app
+RUN useradd -m app
 WORKDIR /app
 COPY --from=build /app/target/app.jar app.jar
 USER app
