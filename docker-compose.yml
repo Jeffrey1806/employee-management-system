@@ -1,0 +1,31 @@
+# Starts the app together with a MySQL database:  docker compose up --build
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ems
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3307:3306"   # optional: lets MySQL Workbench connect at localhost:3307
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: "jdbc:mysql://db:3306/ems?useSSL=false&allowPublicKeyRetrieval=true"
+      DB_USERNAME: root
+      DB_PASSWORD: rootpass
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

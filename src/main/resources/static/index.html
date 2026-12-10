@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <section id="login-view" class="center">
+    <form id="login-form" class="card" autocomplete="on">
+      <h1>Employee Management</h1>
+      <p class="muted">Sign in to continue</p>
+      <label>Username
+        <input id="login-username" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>Password
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="error" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+      <p class="muted small">Demo: <code>admin / admin123</code> (full access) or <code>user / user123</code> (read-only)</p>
+    </form>
+  </section>
+
+  <!-- Main app -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <h1>Employee Management</h1>
+      <div class="who">
+        <span id="who-label"></span>
+        <a href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+        <button id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search name, email, department, designation...">
+        <button id="add-btn" type="button" class="primary" hidden>+ Add employee</button>
+      </div>
+
+      <p id="message" class="error" hidden></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="firstName">Name</th>
+              <th data-sort="email">Email</th>
+              <th data-sort="department">Department</th>
+              <th data-sort="designation">Designation</th>
+              <th data-sort="salary" class="num">Salary</th>
+              <th data-sort="joiningDate">Joined</th>
+              <th id="actions-head" hidden>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <button id="prev-btn" type="button">Previous</button>
+        <span id="page-info"></span>
+        <button id="next-btn" type="button">Next</button>
+      </div>
+    </main>
+
+    <dialog id="emp-dialog">
+      <form id="emp-form" method="dialog">
+        <h2 id="dialog-title">Add employee</h2>
+        <div class="grid">
+          <label>First name <input name="firstName" required maxlength="60"></label>
+          <label>Last name <input name="lastName" required maxlength="60"></label>
+          <label class="full">Email <input name="email" type="email" required maxlength="120"></label>
+          <label>Department <input name="department" required maxlength="60"></label>
+          <label>Designation <input name="designation" required maxlength="80"></label>
+          <label>Salary <input name="salary" type="number" min="0.01" step="0.01" required></label>
+          <label>Joining date <input name="joiningDate" type="date" required></label>
+        </div>
+        <p id="form-error" class="error" hidden></p>
+        <div class="actions">
+          <button id="cancel-btn" type="button">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
