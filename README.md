@@ -1,5 +1,9 @@
 # Employee Management System
 
+![CI](https://github.com/Jeffrey1806/employee-management-system/actions/workflows/ci.yml/badge.svg)
+
+![App screenshot](docs/screenshot.png)
+
 A full-stack employee management application built with **Java 17, Spring Boot and MySQL**. It has a REST API
 with role-based security, a JPA/Hibernate data layer, validation and error handling, automated tests,
 Docker support and a simple web UI.
